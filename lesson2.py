@@ -1,58 +1,45 @@
-my_dict = {}
-print(my_dict)
-my_dict = dict()
-print(my_dict)
-my_dict = dict(key1=1, key2=2)
-print(my_dict)
+student_dict = {}
+while True:
+    do = input('0. del student \n1. add student \n2. show student dict \n3. to update student \n/. to exit\n')
+    if do == '1':
+        name = input('enter name: ')
+        age = input('enter age: ')
 
-fruits = {'apple': 1}
+        try:
+            age = int(age)
+            student_dict[name.lower()] = age
+            print('користувача додано')
 
-fruits['banana'] = 2
-print(fruits)
-fruits['apple'] = 5
-print(fruits)
+        except ValueError:
+            print("Enter a valid age")
 
-person = {'name': 'Іван', 'age': 20, 'city': 'Київ'}
-keys = person.keys()
-print(keys)
+    elif do == '0':
+        if student_dict == {}:
+            print('student dict is empty')
 
-values = person.values()
-print(values)
-
-for key, value in person.items():
-    print(key, value)
-
-grades = {'math': 90, 'physics': 85}
-
-print(grades.get('math'))
+        else:
+            del_name = input('enter name: ')
+            student_dict.pop(del_name)
 
 
-if grades.get('chemistry') is None:
-    grades['chemistry'] = 90
+    elif do == '2':
+        if student_dict == {}:
+            print('student dict empty')
+        else:
+            for student in student_dict:
+                print(student.capitalize(), student_dict[student])
 
-print(grades)
-
-
-scores = {90: 'A', 85: 'B', 75: 'C'}
-
-for key, value in scores.items():
-    if value == 'B':
-        print(key)
-
-
-students = {'Іван': 90, 'Марія': 85}
-
-students['Петро'] = 78
-
-students['Іван'] = 95
-
-min_score = min(students.values())
-
-for key, value in students.items():
-    if value == min_score:
-        student_to_remove = key
+    elif do == '/':
         break
 
-students.pop(student_to_remove)
+    elif do == '3':
+        name = input('enter name: ')
+        age = int(input('enter age: '))
+        if type(age) == int:
+            student_dict[name.lower()] = age
 
-print(students)
+        else:
+            print('enter a number age')
+
+    else:
+        print('enter a valid input')
